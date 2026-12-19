@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Blog-Editor | the grid. community</title>
+    <link rel="icon" type="image/png" href="assets/TheGridLogo-1000x1000.png">
+    <link rel="stylesheet" href="assets/fonts/inter.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lock-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .lock-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .lock-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            margin: 0 auto 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(249, 115, 22, 0.15);
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+
+        .lock-card h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lock-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .lock-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .lock-form input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1rem;
+            text-align: center;
+            letter-spacing: 0.15em;
+        }
+
+        .lock-error {
+            color: #fca5a5;
+            font-size: 0.85rem;
+            min-height: 1.2em;
+        }
+
+        .editor-page {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .editor-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .editor-header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .editor-notice {
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent-color);
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .editor-notice strong {
+            color: var(--text-main);
+        }
+
+        .editor-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .editor-sidebar,
+        .editor-panel {
+            padding: 1.5rem;
+        }
+
+        .editor-sidebar h2,
+        .editor-panel h2 {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .post-list-item {
+            width: 100%;
+            text-align: left;
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .post-list-item:hover,
+        .post-list-item.active {
+            border-color: var(--accent-color);
+            background: rgba(249, 115, 22, 0.12);
+        }
+
+        .post-list-item small {
+            display: block;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+            font-size: 0.8rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-field label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .form-field small {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .form-field input,
+        .form-field textarea,
+        .form-field select {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-field textarea {
+            min-height: 220px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .toolbar button {
+            padding: 0.4rem 0.7rem;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .toolbar button:hover {
+            border-color: var(--accent-color);
+            background: rgba(249, 115, 22, 0.15);
+        }
+
+        .upload-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .preview-card-wrap {
+            margin-top: 1.5rem;
+        }
+
+        .preview-box {
+            max-width: 400px;
+            margin-top: 0.75rem;
+        }
+
+        .status-toast {
+            margin-left: auto;
+            align-self: center;
+            font-size: 0.88rem;
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .editor-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="editor-lock" class="lock-screen">
+        <div class="lock-card glassmorphism">
+            <div class="lock-icon"><i class="fas fa-lock" aria-hidden="true"></i></div>
+            <h1>Blog-Editor gesperrt</h1>
+            <p>Bitte gib das Passwort ein, um den Editor zu öffnen.</p>
+            <form id="lock-form" class="lock-form">
+                <input type="password" id="lock-password" placeholder="Passwort" autocomplete="current-password" required autofocus>
+                <div id="lock-error" class="lock-error" aria-live="polite"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Entsperren</button>
+                <a href="index.html" class="btn btn-secondary" style="width: 100%;">Zur Homepage</a>
+            </form>
+        </div>
+    </div>
+
+    <div id="editor-app" class="editor-page" style="display: none;">
+        <header class="editor-header glassmorphism">
+            <a href="index.html#blog" class="logo">
+                <img src="assets/TheGridLogo-1000x1000.png" alt="the grid. Logo" class="logo-img">
+                the <span>grid.</span> <span style="font-size: 1rem; color: var(--text-muted); font-weight: 600; margin-left: 0.35rem;">Blog-Editor</span>
+            </a>
+            <div class="editor-header-actions">
+                <button type="button" id="lock-logout-btn" class="btn btn-secondary" title="Editor sperren"><i class="fas fa-lock" aria-hidden="true"></i> Sperren</button>
+                <a href="blog.html" class="btn btn-secondary">Zum Blog</a>
+                <button type="button" id="download-rss-btn" class="btn btn-secondary">feed.xml</button>
+                <button type="button" id="download-og-btn" class="btn btn-secondary">OG-HTML</button>
+                <button type="button" id="download-btn" class="btn btn-primary">posts.js herunterladen</button>
+            </div>
+        </header>
+
+        <div class="editor-notice glassmorphism">
+            <strong>So veröffentlichst du Artikel auf thegridcom.org:</strong>
+            Schreibe oder bearbeite hier deine Beiträge (inkl. Titelbild und Bildern im Text) und klicke oben auf
+            <strong>„posts.js herunterladen“</strong>. Ersetze anschließend die Datei <code>blog/posts.js</code> in deinem
+            Website-Ordner und lade sie auf deinen Server hoch.
+            <br>
+            <strong>Wichtiger Hinweis:</strong> Diese Seite (<code>blog-editor.html</code>) ist nur als lokales Werkzeug gedacht –
+            lade sie nicht ohne Passwortschutz öffentlich auf deinen Webspace hoch. Achte bei Bildern auf die Urheberrechte.
+        </div>
+
+        <div class="editor-layout">
+            <aside class="editor-sidebar glassmorphism">
+                <h2>Artikel</h2>
+                <button type="button" id="new-post-btn" class="btn btn-primary" style="width: 100%;">+ Neuer Artikel</button>
+                <div id="post-list" class="post-list"></div>
+            </aside>
+
+            <main class="editor-panel glassmorphism">
+                <h2 id="editor-heading">Neuen Artikel erstellen</h2>
+
+                <form id="post-form">
+                    <div class="form-grid">
+                        <div class="form-field full">
+                            <label for="field-title">Titel *</label>
+                            <input type="text" id="field-title" required placeholder="z. B. Großes Community-Event am Wochenende">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="field-category">Kategorie</label>
+                            <input type="text" id="field-category" placeholder="News, Guide, Event, Community" value="News">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="field-author">Autor</label>
+                            <input type="text" id="field-author" placeholder="the grid. Team" value="the grid. Team">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="field-date">Datum</label>
+                            <input type="date" id="field-date" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="field-id">Slug / ID (optional)</label>
+                            <input type="text" id="field-id" placeholder="wird-automatisch-erstellt">
+                        </div>
+
+                        <div class="form-field full">
+                            <label for="field-image">Titelbild (Pfad, URL oder Datei hochladen)</label>
+                            <input type="text" id="field-image" placeholder="assets/blog/mein-titelbild.webp oder https://...">
+                            <div class="upload-row" style="margin-top: 0.35rem;">
+                                <input type="file" id="cover-upload" accept="image/png,image/jpeg,image/webp,image/gif" style="max-width: 320px;">
+                                <small>Hochgeladene Bilder werden direkt in <code>posts.js</code> eingebettet (ideal unter 500 KB).</small>
+                            </div>
+                        </div>
+
+                        <div class="form-field full">
+                            <label for="field-image-alt">Bildbeschreibung (Alt-Text für Barrierefreiheit & SEO)</label>
+                            <input type="text" id="field-image-alt" placeholder="Kurze Beschreibung, was auf dem Bild zu sehen ist">
+                        </div>
+
+                        <div class="form-field full">
+                            <label for="field-excerpt">Kurzbeschreibung (Vorschau auf der Homepage) *</label>
+                            <textarea id="field-excerpt" style="min-height: 80px;" required placeholder="1–2 Sätze, die neugierig auf den Artikel machen."></textarea>
+                        </div>
+
+                        <div class="form-field full">
+                            <label for="field-content">Artikeltext *</label>
+                            <div class="toolbar">
+                                <button type="button" data-insert="heading">Überschrift</button>
+                                <button type="button" data-insert="bold">Fett</button>
+                                <button type="button" data-insert="italic">Kursiv</button>
+                                <button type="button" data-insert="list">Liste</button>
+                                <button type="button" data-insert="link">Link</button>
+                                <button type="button" id="inline-img-btn">Bild einfügen</button>
+                                <input type="file" id="inline-img-upload" accept="image/png,image/jpeg,image/webp,image/gif" style="display: none;">
+                            </div>
+                            <textarea id="field-content" required placeholder="Schreibe hier deinen Artikel. Leerzeilen erzeugen neue Absätze."></textarea>
+                            <small>Unterstützt: <code>## Überschrift</code>, <code>**fett**</code>, <code>*kursiv*</code>, <code>- Listenpunkt</code>, <code>[Linktext](https://...)</code>, <code>![Alt-Text](bildpfad)</code></small>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Artikel übernehmen</button>
+                        <button type="button" id="delete-post-btn" class="btn btn-secondary" style="display: none; border-color: rgba(239, 68, 68, 0.5); color: #fca5a5;">Artikel löschen</button>
+                        <span id="status-toast" class="status-toast" aria-live="polite"></span>
+                    </div>
+                </form>
+
+                <div class="preview-card-wrap">
+                    <h2>Live-Vorschau (Homepage-Karte)</h2>
+                    <div id="live-preview" class="preview-box"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // Clientseitige Passwort-Prüfung (SHA-256).
+            // Für echten serverseitigen Schutz zusätzlich .htaccess / Basic Auth nutzen.
+            const EXPECTED_HASH = '7d54d32dc04d8d3c4682825f453bef22e71f10ba8c97616fbcf7a36166013f58';
+            const SESSION_KEY = 'thegrid_blog_editor_unlocked';
+
+            function sha256Hex(ascii) {
+                function rightRotate(value, amount) {
+                    return (value >>> amount) | (value << (32 - amount));
+                }
+                const mathPow = Math.pow;
+                const maxWord = mathPow(2, 32);
+                let result = '';
+                const words = [];
+                const bytes = unescape(encodeURIComponent(ascii));
+                const asciiBitLength = bytes.length * 8;
+                let hash = sha256Hex.h = sha256Hex.h || [];
+                let k = sha256Hex.k = sha256Hex.k || [];
+                let primeCounter = k.length;
+                const isComposite = {};
+                for (let candidate = 2; primeCounter < 64; candidate++) {
+                    if (!isComposite[candidate]) {
+                        for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+                        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+                        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+                    }
+                }
+                const padded = bytes + '\x80';
+                let s = padded;
+                while (s.length % 64 - 56) s += '\x00';
+                for (let i = 0; i < s.length; i++) {
+                    const j = s.charCodeAt(i);
+                    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+                }
+                words[words.length] = ((asciiBitLength / maxWord) | 0);
+                words[words.length] = asciiBitLength;
+                const h = hash.slice(0, 8);
+                for (let j = 0; j < words.length;) {
+                    const w = words.slice(j, j += 16);
+                    const oldHash = h.slice(0);
+                    for (let i = 0; i < 64; i++) {
+                        const w15 = w[i - 15], w2 = w[i - 2];
+                        const a = h[0], e = h[4];
+                        const temp1 = h[7]
+                            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                            + ((e & h[5]) ^ ((~e) & h[6]))
+                            + k[i]
+                            + (w[i] = (i < 16) ? w[i] : (
+                                w[i - 16]
+                                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                                + w[i - 7]
+                                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+                            ) | 0);
+                        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+                            + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+                        h.unshift((temp1 + temp2) | 0);
+                        h.pop();
+                        h[4] = (h[4] + temp1) | 0;
+                    }
+                    for (let i = 0; i < 8; i++) h[i] = (h[i] + oldHash[i]) | 0;
+                }
+                for (let i = 0; i < 8; i++) {
+                    for (let j = 3; j + 1; j--) {
+                        const b = (h[i] >> (j * 8)) & 255;
+                        result += ((b < 16) ? '0' : '') + b.toString(16);
+                    }
+                }
+                return result;
+            }
+
+            const lockScreen = document.getElementById('editor-lock');
+            const editorApp = document.getElementById('editor-app');
+            const lockForm = document.getElementById('lock-form');
+            const lockInput = document.getElementById('lock-password');
+            const lockError = document.getElementById('lock-error');
+            const logoutBtn = document.getElementById('lock-logout-btn');
+
+            function unlock() {
+                lockScreen.style.display = 'none';
+                editorApp.style.display = 'block';
+                try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+            }
+
+            function lock() {
+                try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+                editorApp.style.display = 'none';
+                lockScreen.style.display = 'flex';
+                lockInput.value = '';
+                lockError.textContent = '';
+                lockInput.focus();
+            }
+
+            try {
+                if (sessionStorage.getItem(SESSION_KEY) === '1') unlock();
+            } catch (e) {}
+
+            lockForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (sha256Hex(lockInput.value) === EXPECTED_HASH) {
+                    unlock();
+                } else {
+                    lockError.textContent = 'Falsches Passwort. Bitte erneut versuchen.';
+                    lockInput.select();
+                }
+            });
+
+            logoutBtn.addEventListener('click', lock);
+        })();
+    </script>
+
+    <script src="blog/posts.js"></script>
+    <script>
+        (function () {
+            let posts = Array.isArray(window.BLOG_POSTS) ? JSON.parse(JSON.stringify(window.BLOG_POSTS)) : [];
+            let editingIndex = -1;
+
+            const postListEl = document.getElementById('post-list');
+            const headingEl = document.getElementById('editor-heading');
+            const formEl = document.getElementById('post-form');
+            const deleteBtn = document.getElementById('delete-post-btn');
+            const newPostBtn = document.getElementById('new-post-btn');
+            const downloadBtn = document.getElementById('download-btn');
+            const downloadRssBtn = document.getElementById('download-rss-btn');
+            const downloadOgBtn = document.getElementById('download-og-btn');
+            const statusEl = document.getElementById('status-toast');
+            const previewEl = document.getElementById('live-preview');
+
+            const fieldTitle = document.getElementById('field-title');
+            const fieldCategory = document.getElementById('field-category');
+            const fieldAuthor = document.getElementById('field-author');
+            const fieldDate = document.getElementById('field-date');
+            const fieldId = document.getElementById('field-id');
+            const fieldImage = document.getElementById('field-image');
+            const fieldImageAlt = document.getElementById('field-image-alt');
+            const fieldExcerpt = document.getElementById('field-excerpt');
+            const fieldContent = document.getElementById('field-content');
+            const coverUpload = document.getElementById('cover-upload');
+            const inlineImgBtn = document.getElementById('inline-img-btn');
+            const inlineImgUpload = document.getElementById('inline-img-upload');
+
+            function todayISO() {
+                return new Date().toISOString().slice(0, 10);
+            }
+
+            function slugify(str) {
+                return String(str || '')
+                    .toLowerCase()
+                    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-+|-+$/g, '') || 'artikel-' + Date.now();
+            }
+
+            function showStatus(msg) {
+                statusEl.textContent = msg;
+                clearTimeout(showStatus._t);
+                showStatus._t = setTimeout(() => { statusEl.textContent = ''; }, 3500);
+            }
+
+            function renderPostList() {
+                postListEl.innerHTML = '';
+                posts.forEach((post, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'post-list-item' + (idx === editingIndex ? ' active' : '');
+                    const title = document.createElement('strong');
+                    title.textContent = post.title || 'Ohne Titel';
+                    const meta = document.createElement('small');
+                    meta.textContent = [post.date || '', post.category || ''].filter(Boolean).join(' · ');
+                    btn.appendChild(title);
+                    btn.appendChild(meta);
+                    btn.addEventListener('click', () => loadPost(idx));
+                    postListEl.appendChild(btn);
+                });
+            }
+
+            function loadPost(idx) {
+                editingIndex = idx;
+                const p = posts[idx];
+                headingEl.textContent = 'Artikel bearbeiten';
+                fieldTitle.value = p.title || '';
+                fieldCategory.value = p.category || '';
+                fieldAuthor.value = p.author || '';
+                fieldDate.value = p.date || todayISO();
+                fieldId.value = p.id || '';
+                fieldImage.value = p.image || '';
+                fieldImageAlt.value = p.imageAlt || '';
+                fieldExcerpt.value = p.excerpt || '';
+                fieldContent.value = p.content || '';
+                deleteBtn.style.display = 'inline-flex';
+                renderPostList();
+                renderPreview();
+            }
+
+            function resetForm() {
+                editingIndex = -1;
+                headingEl.textContent = 'Neuen Artikel erstellen';
+                formEl.reset();
+                fieldCategory.value = 'News';
+                fieldAuthor.value = 'the grid. Team';
+                fieldDate.value = todayISO();
+                deleteBtn.style.display = 'none';
+                renderPostList();
+                renderPreview();
+            }
+
+            function renderPreview() {
+                previewEl.innerHTML = '';
+                const card = document.createElement('article');
+                card.className = 'blog-card glassmorphism';
+
+                const imgSrc = fieldImage.value.trim();
+                if (imgSrc) {
+                    const media = document.createElement('div');
+                    media.className = 'blog-card-media';
+                    const img = document.createElement('img');
+                    img.src = imgSrc;
+                    img.alt = fieldImageAlt.value.trim() || fieldTitle.value.trim() || 'Vorschau';
+                    media.appendChild(img);
+                    if (fieldCategory.value.trim()) {
+                        const badge = document.createElement('span');
+                        badge.className = 'blog-category-badge';
+                        badge.textContent = fieldCategory.value.trim();
+                        media.appendChild(badge);
+                    }
+                    card.appendChild(media);
+                }
+
+                const body = document.createElement('div');
+                body.className = 'blog-card-body';
+
+                const meta = document.createElement('div');
+                meta.className = 'blog-card-meta';
+                meta.textContent = [fieldDate.value, fieldAuthor.value.trim()].filter(Boolean).join(' · ');
+                body.appendChild(meta);
+
+                const title = document.createElement('h3');
+                title.className = 'blog-card-title';
+                title.textContent = fieldTitle.value.trim() || 'Titel des Artikels';
+                body.appendChild(title);
+
+                const excerpt = document.createElement('p');
+                excerpt.className = 'blog-card-excerpt';
+                excerpt.textContent = fieldExcerpt.value.trim() || 'Hier erscheint die Kurzbeschreibung auf der Homepage.';
+                body.appendChild(excerpt);
+
+                card.appendChild(body);
+                previewEl.appendChild(card);
+            }
+
+            function insertAtCursor(text) {
+                const start = fieldContent.selectionStart || 0;
+                const end = fieldContent.selectionEnd || 0;
+                const value = fieldContent.value;
+                fieldContent.value = value.slice(0, start) + text + value.slice(end);
+                fieldContent.focus();
+                fieldContent.selectionStart = fieldContent.selectionEnd = start + text.length;
+            }
+
+            function fileToDataUrl(file, callback) {
+                const reader = new FileReader();
+                reader.onload = () => callback(reader.result);
+                reader.readAsDataURL(file);
+            }
+
+            coverUpload.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                fileToDataUrl(file, (dataUrl) => {
+                    fieldImage.value = dataUrl;
+                    renderPreview();
+                    showStatus('Titelbild eingebettet.');
+                });
+            });
+
+            inlineImgBtn.addEventListener('click', () => inlineImgUpload.click());
+            inlineImgUpload.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const alt = file.name.replace(/\.[^.]+$/, '');
+                fileToDataUrl(file, (dataUrl) => {
+                    insertAtCursor('\n\n![' + alt + '](' + dataUrl + ')\n\n');
+                    showStatus('Bild in den Artikeltext eingefügt.');
+                });
+                inlineImgUpload.value = '';
+            });
+
+            document.querySelectorAll('[data-insert]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const type = btn.getAttribute('data-insert');
+                    const map = {
+                        heading: '\n\n## Zwischenüberschrift\n\n',
+                        bold: '**fetter Text**',
+                        italic: '*kursiver Text*',
+                        list: '\n\n- Punkt 1\n- Punkt 2\n\n',
+                        link: '[Linktext](https://thegridcom.org)'
+                    };
+                    insertAtCursor(map[type] || '');
+                });
+            });
+
+            [fieldTitle, fieldCategory, fieldAuthor, fieldDate, fieldImage, fieldImageAlt, fieldExcerpt].forEach((el) => {
+                el.addEventListener('input', renderPreview);
+            });
+
+            formEl.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const entry = {
+                    id: fieldId.value.trim() || slugify(fieldTitle.value),
+                    title: fieldTitle.value.trim(),
+                    category: fieldCategory.value.trim(),
+                    author: fieldAuthor.value.trim(),
+                    date: fieldDate.value,
+                    image: fieldImage.value.trim(),
+                    imageAlt: fieldImageAlt.value.trim(),
+                    excerpt: fieldExcerpt.value.trim(),
+                    content: fieldContent.value.trim()
+                };
+
+                if (editingIndex >= 0) {
+                    posts[editingIndex] = entry;
+                    showStatus('Artikel aktualisiert – jetzt „posts.js herunterladen“.');
+                } else {
+                    posts.unshift(entry);
+                    editingIndex = 0;
+                    deleteBtn.style.display = 'inline-flex';
+                    showStatus('Artikel hinzugefügt – jetzt „posts.js herunterladen“.');
+                }
+
+                renderPostList();
+                renderPreview();
+            });
+
+            deleteBtn.addEventListener('click', () => {
+                if (editingIndex < 0) return;
+                if (!confirm('Diesen Artikel wirklich aus der Liste entfernen?')) return;
+                posts.splice(editingIndex, 1);
+                resetForm();
+                showStatus('Artikel gelöscht – bitte neue posts.js herunterladen.');
+            });
+
+            newPostBtn.addEventListener('click', resetForm);
+
+            function escapeXml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&apos;');
+            }
+
+            function downloadFile(filename, content, mimeType) {
+                const blob = new Blob([content], { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            }
+
+            downloadBtn.addEventListener('click', () => {
+                const fileContent =
+                    '/**\n' +
+                    ' * Blog-Beiträge für the grid. community\n' +
+                    ' * Erzeugt mit blog-editor.html\n' +
+                    ' */\n' +
+                    'window.BLOG_POSTS = ' + JSON.stringify(posts, null, 4) + ';\n';
+
+                downloadFile('posts.js', fileContent, 'application/javascript;charset=utf-8');
+                showStatus('posts.js heruntergeladen! Bitte in blog/posts.js ersetzen.');
+            });
+
+            if (downloadRssBtn) {
+                downloadRssBtn.addEventListener('click', () => {
+                    const sorted = posts.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+                    const itemsXml = sorted.map((p) => {
+                        const slug = encodeURIComponent(p.id || 'artikel');
+                        const link = 'https://thegridcom.org/blog/' + slug + '.html';
+                        const pubDate = p.date ? new Date(p.date + 'T12:00:00+01:00').toUTCString() : new Date().toUTCString();
+                        return [
+                            '    <item>',
+                            '      <title>' + escapeXml(p.title) + '</title>',
+                            '      <link>' + link + '</link>',
+                            '      <guid isPermaLink="true">' + link + '</guid>',
+                            '      <pubDate>' + pubDate + '</pubDate>',
+                            p.category ? '      <category>' + escapeXml(p.category) + '</category>' : '',
+                            '      <description>' + escapeXml(p.excerpt) + '</description>',
+                            '    </item>'
+                        ].filter(Boolean).join('\n');
+                    }).join('\n');
+
+                    const rss =
+                        '<?xml version="1.0" encoding="UTF-8"?>\n' +
+                        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n' +
+                        '  <channel>\n' +
+                        '    <title>the grid. community – Blog</title>\n' +
+                        '    <link>https://thegridcom.org/blog.html</link>\n' +
+                        '    <description>Neuigkeiten, Updates und Guides aus der the grid. community.</description>\n' +
+                        '    <language>de</language>\n' +
+                        '    <atom:link href="https://thegridcom.org/feed.xml" rel="self" type="application/rss+xml" />\n' +
+                        itemsXml + '\n' +
+                        '  </channel>\n' +
+                        '</rss>\n';
+
+                    downloadFile('feed.xml', rss, 'application/rss+xml;charset=utf-8');
+                    showStatus('feed.xml heruntergeladen! Bitte im Hauptordner ersetzen.');
+                });
+            }
+
+            if (downloadOgBtn) {
+                downloadOgBtn.addEventListener('click', () => {
+                    const title = fieldTitle.value.trim();
+                    if (!title) {
+                        showStatus('Bitte erst einen Artikel auswählen oder Titel eingeben.');
+                        return;
+                    }
+                    const slug = (fieldId.value.trim() || slugify(title)).replace(/[^a-zA-Z0-9_-]/g, '');
+                    const desc = fieldExcerpt.value.trim() || title;
+                    const cat = fieldCategory.value.trim() || 'News';
+                    const rawImg = fieldImage.value.trim();
+                    const ogImg = /^https?:\/\//i.test(rawImg)
+                        ? rawImg
+                        : (rawImg && !rawImg.startsWith('data:')
+                            ? 'https://thegridcom.org/' + rawImg.replace(/^\//, '')
+                            : 'https://thegridcom.org/assets/TheGridLogo-1000x1000.png');
+                    const canonical = 'https://thegridcom.org/blog/' + slug + '.html';
+                    const target = '../blog.html?artikel=' + encodeURIComponent(slug);
+
+                    const html =
+                        '<!DOCTYPE html>\n' +
+                        '<html lang="de">\n<head>\n' +
+                        '    <meta charset="UTF-8">\n' +
+                        '    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+                        '    <title>' + escapeXml(title) + ' | the grid.</title>\n' +
+                        '    <meta name="description" content="' + escapeXml(desc) + '">\n' +
+                        '    <meta name="robots" content="index, follow">\n' +
+                        '    <meta name="theme-color" content="#f97316">\n' +
+                        '    <meta property="og:type" content="article">\n' +
+                        '    <meta property="og:url" content="' + canonical + '">\n' +
+                        '    <meta property="og:title" content="' + escapeXml(title) + '">\n' +
+                        '    <meta property="og:description" content="' + escapeXml(desc) + '">\n' +
+                        '    <meta property="og:image" content="' + escapeXml(ogImg) + '">\n' +
+                        '    <meta name="twitter:card" content="summary_large_image">\n' +
+                        '    <meta name="twitter:title" content="' + escapeXml(title) + '">\n' +
+                        '    <meta name="twitter:description" content="' + escapeXml(desc) + '">\n' +
+                        '    <meta name="twitter:image" content="' + escapeXml(ogImg) + '">\n' +
+                        '    <link rel="canonical" href="' + canonical + '">\n' +
+                        '    <link rel="icon" type="image/png" href="../assets/TheGridLogo-512.png">\n' +
+                        '    <link rel="stylesheet" href="../assets/fonts/inter.css">\n' +
+                        '    <link rel="stylesheet" href="../style.css">\n' +
+                        '    <meta http-equiv="refresh" content="0; url=' + target + '">\n' +
+                        '</head>\n<body>\n' +
+                        '    <main class="error-page"><div class="container"><div class="error-card glassmorphism">\n' +
+                        '        <span class="blog-category-badge">' + escapeXml(cat) + '</span>\n' +
+                        '        <h1>' + escapeXml(title) + '</h1>\n' +
+                        '        <p>Du wirst automatisch zum Artikel weitergeleitet.</p>\n' +
+                        '        <a href="' + target + '" class="btn btn-primary">Artikel öffnen</a>\n' +
+                        '    </div></div></main>\n' +
+                        '</body>\n</html>\n';
+
+                    downloadFile(slug + '.html', html, 'text/html;charset=utf-8');
+                    showStatus(slug + '.html heruntergeladen! Bitte in blog/ ablegen.');
+                });
+            }
+
+            fieldDate.value = todayISO();
+            renderPostList();
+            renderPreview();
+        })();
+    </script>
+</body>
+
+</html>

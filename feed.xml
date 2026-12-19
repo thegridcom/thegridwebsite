@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>the grid. community – Blog</title>
+    <link>https://thegridcom.org/blog.html</link>
+    <description>Neuigkeiten, Updates und Guides aus der the grid. community.</description>
+    <language>de</language>
+    <atom:link href="https://thegridcom.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Willkommen auf thegridcom.org – Unser neuer Blog ist da!</title>
+      <link>https://thegridcom.org/blog/willkommen-auf-the-grid-org.html</link>
+      <guid isPermaLink="true">https://thegridcom.org/blog/willkommen-auf-the-grid-org.html</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0100</pubDate>
+      <category>News</category>
+      <description>Wir sind auf thegridcom.org umgezogen und starten unseren eigenen Blog für Creator-Tipps, Community-Updates und Events.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | the grid. community</title>
+    <meta name="description" content="Alle Neuigkeiten, Guides, Updates und Community-Events von the grid. community.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f97316">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thegridcom.org/blog.html">
+    <meta property="og:title" content="Blog | the grid. community">
+    <meta property="og:description" content="Neuigkeiten, Guides und Events direkt aus der the grid. Community.">
+    <meta property="og:image" content="https://thegridcom.org/assets/TheGridLogo-1000x1000.png">
+
+    <link rel="canonical" href="https://thegridcom.org/blog.html">
+    <link rel="alternate" type="application/rss+xml" title="the grid. Blog RSS" href="https://thegridcom.org/feed.xml">
+    <link rel="icon" type="image/png" href="assets/TheGridLogo-512.png">
+    <link rel="apple-touch-icon" href="assets/TheGridLogo-512.png">
+
+    <!-- Lokale Schriftart & Icons (DSGVO-konform) -->
+    <link rel="stylesheet" href="assets/fonts/inter.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/TheGridLogo-512.png" alt="the grid. Logo" class="logo-img">
+                the <span>grid.</span>
+            </a>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#partners">Partner</a>
+                <a href="index.html#features">Features</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="https://my.thegridcom.org" target="_blank" rel="noopener noreferrer">Dashboard</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="https://discord.gg/XXs7AgWruv" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-btn">
+                    <i class="fab fa-discord"></i> Discord beitreten
+                </a>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menü">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="blog-page-main">
+        <div class="container">
+            <!-- Listen-Ansicht -->
+            <div id="blog-list-view">
+                <div class="blog-page-head">
+                    <div>
+                        <h1>Unser <span>Blog</span></h1>
+                        <p>Neuigkeiten, Guides und Events direkt aus der Community.</p>
+                    </div>
+                    <div id="blog-filters" class="blog-filters" role="group" aria-label="Nach Kategorie filtern"></div>
+                </div>
+                <div id="blog-grid" class="blog-grid"></div>
+                <p id="blog-empty" class="blog-empty glassmorphism" style="display: none;">
+                    In dieser Kategorie gibt es aktuell noch keine Artikel.
+                </p>
+            </div>
+
+            <!-- Einzelartikel-Ansicht (für geteilte URLs: blog.html?artikel=<slug>) -->
+            <article id="blog-article-view" class="blog-article-view glassmorphism" style="display: none;">
+                <div class="blog-article-topbar">
+                    <a href="blog.html" id="blog-back-link" class="btn btn-secondary btn-compact">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Alle Artikel
+                    </a>
+                    <button type="button" id="blog-share-btn" class="btn btn-secondary btn-compact">
+                        <i class="fas fa-link" aria-hidden="true"></i> <span>Link kopieren</span>
+                    </button>
+                </div>
+                <div id="article-image-wrap" class="blog-article-cover">
+                    <img id="article-image" src="" alt="">
+                </div>
+                <div class="blog-article-content">
+                    <span id="article-category" class="blog-category-badge"></span>
+                    <h1 id="article-title" class="blog-article-title"></h1>
+                    <div class="blog-card-meta blog-modal-meta">
+                        <span><i class="far fa-calendar-alt" aria-hidden="true"></i> <span id="article-date"></span></span>
+                        <span><i class="far fa-user" aria-hidden="true"></i> <span id="article-author"></span></span>
+                    </div>
+                    <div id="article-body" class="blog-modal-body"></div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <img src="assets/TheGridLogo-512.png" alt="the grid. Logo" class="logo-img">
+                    the <span>grid.</span>
+                </a>
+                <p>Eine Community für Gamer, Entwickler und Kreative.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Rechtliches</h4>
+                <ul>
+                    <li><a href="https://my.thegridcom.org/impressum" target="_blank" rel="noopener noreferrer">Impressum</a></li>
+                    <li><a href="https://my.thegridcom.org/datenschutzerklaerung" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a></li>
+                    <li><a href="https://my.thegridcom.org/tos" target="_blank" rel="noopener noreferrer">Terms of Service (TOS)</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Folge uns</h4>
+                <div class="social-icons">
+                    <a href="https://discord.gg/thegridcom" target="_blank" rel="noopener noreferrer" class="social-icon" title="Discord">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                    <a href="https://twitch.tv/thegridcom" target="_blank" rel="noopener noreferrer" class="social-icon" title="Twitch">
+                        <i class="fab fa-twitch"></i>
+                    </a>
+                    <a href="https://tiktok.com/@thegridcom" target="_blank" rel="noopener noreferrer" class="social-icon" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://ko-fi.com/thegridcom" target="_blank" rel="noopener noreferrer" class="social-icon" title="Ko-fi Support">
+                        <i class="fas fa-mug-hot"></i>
+                    </a>
+                    <a href="feed.xml" class="social-icon" title="Blog RSS-Feed" aria-label="Blog RSS-Feed">
+                        <i class="fas fa-rss"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 the grid. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+    <script src="blog/posts.js"></script>
+    <script src="blog/blog.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const navLinks = document.getElementById('nav-links');
+            if (!mobileMenuBtn || !navLinks) return;
+
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileMenuBtn.innerHTML = navLinks.classList.contains('active')
+                    ? '<i class="fas fa-times"></i>'
+                    : '<i class="fas fa-bars"></i>';
+            });
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

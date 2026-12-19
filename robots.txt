@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /blog-editor.html
+
+Sitemap: https://thegridcom.org/sitemap.xml

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>the grid. community | Der Perfekte Discord Server für Streamer & Content Creator</title>
+    <title>the grid. community | Premium Discord Server für Streamer & Content Creator</title>
     <meta name="description" content="the grid. community ist das ultimative Zuhause für Streamer, Content Creator und Gamer. Vernetze dich, finde Collabs und nutze unseren exklusiven Discord Bot für deine Twitch- oder YouTube-Community.">
     <meta name="keywords" content="the grid, the grid community, Discord Server, Streamer, Content Creator, Gaming Community, Twitch Streamer Discord, Discord Bot, Collab, YouTube Creator, Community Aufbau">
     <meta name="author" content="the grid.">
@@ -14,29 +14,28 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://thegridcom.org/">
-    <meta property="og:title" content="the grid. | Der Perfekte Discord Server für Streamer & Content Creator">
+    <meta property="og:title" content="the grid. | Premium Discord Server für Streamer & Content Creator">
     <meta property="og:description" content="Das ultimative Zuhause für Streamer und deren Communities. Wachse gemeinsam mit uns, finde Collabs und erlebe Premium-Support.">
     <meta property="og:image" content="https://thegridcom.org/assets/TheGridLogo-1000x1000.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://thegridcom.org/">
-    <meta property="twitter:title" content="the grid. | Der Perfekte Discord Server für Streamer">
+    <meta property="twitter:title" content="the grid. | Premium Discord Server für Streamer">
     <meta property="twitter:description" content="Das ultimative Zuhause für Streamer und deren Communities. Wachse gemeinsam mit uns, finde Collabs und erlebe Premium-Support.">
     <meta property="twitter:image" content="https://thegridcom.org/assets/TheGridLogo-1000x1000.png">
     
     <link rel="canonical" href="https://thegridcom.org/">
+    <link rel="alternate" type="application/rss+xml" title="the grid. Blog RSS" href="https://thegridcom.org/feed.xml">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/TheGridLogo-1000x1000.png">
-    <link rel="apple-touch-icon" href="assets/TheGridLogo-1000x1000.png">
+    <link rel="icon" type="image/png" href="assets/TheGridLogo-512.png">
+    <link rel="apple-touch-icon" href="assets/TheGridLogo-512.png">
     
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Lokale Schriftart (Inter, DSGVO-konform) -->
+    <link rel="stylesheet" href="assets/fonts/inter.css">
+    <!-- Lokales FontAwesome (DSGVO-konform) -->
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 
@@ -61,37 +60,22 @@
 </head>
 
 <body>
-    <!-- Cookie Banner -->
-    <div id="cookie-banner" class="cookie-banner glassmorphism slide-up-anim">
-        <div class="cookie-content">
-            <i class="fas fa-cookie-bite cookie-icon"></i>
-            <div>
-                <h3>Wir verwenden Cookies</h3>
-                <p>Diese Website verwendet Cookies, um dir das beste Erlebnis auf unserer Website zu bieten. <a
-                        href="https://my.thegridcom.org/datenschutzerklaerung" target="_blank">Mehr erfahren</a></p>
-            </div>
-        </div>
-        <div class="cookie-buttons">
-            <button id="accept-cookies" class="btn btn-primary">Akzeptieren</button>
-            <button id="decline-cookies" class="btn btn-secondary">Ablehnen</button>
-        </div>
-    </div>
-
     <!-- Navigation -->
     <header class="navbar glassmorphism navbar-anim">
         <div class="container nav-container">
             <a href="#" class="logo">
-                <img src="assets/TheGridLogo-1000x1000.png" alt="the grid. Premium Discord Server Logo" class="logo-img">
+                <img src="assets/TheGridLogo-512.png" alt="the grid. Premium Discord Server Logo" class="logo-img">
                 the <span>grid.</span>
             </a>
             <nav class="nav-links" id="nav-links">
                 <a href="#home">Home</a>
-                <a href="#creators">Für Creator</a>
+                <a href="#partners">Partner</a>
                 <a href="#features">Features</a>
-                <a href="https://my.thegridcom.org" target="_blank">Dashboard</a>
+                <a href="blog.html">Blog</a>
+                <a href="https://my.thegridcom.org" target="_blank" rel="noopener noreferrer">Dashboard</a>
             </nav>
             <div class="nav-actions">
-                <a href="https://discord.gg/XXs7AgWruv" target="_blank" class="btn btn-primary nav-btn">
+                <a href="https://discord.gg/XXs7AgWruv" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-btn">
                     <i class="fab fa-discord"></i> Discord beitreten
                 </a>
                 <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menü">
@@ -114,7 +98,7 @@
                         Wachse gemeinsam mit uns, vernetze dich mit anderen und erlebe Premium-Support für dein Projekt.
                     </p>
                     <div class="hero-buttons">
-                        <a href="https://discord.gg/XXs7AgWruv" target="_blank" class="btn btn-primary btn-large">
+                        <a href="https://discord.gg/XXs7AgWruv" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
                             <i class="fab fa-discord"></i> Discord beitreten
                         </a>
                         <a href="#features" class="btn btn-secondary btn-large">
@@ -123,7 +107,7 @@
                     </div>
                 </div>
                 <div class="hero-image glassmorphism">
-                    <img src="assets/TheGridLogo-1000x1000.png" alt="the grid. Discord Bot und Community Visual" class="floating-img">
+                    <img src="assets/TheGridLogo-512.png" alt="the grid. Discord Bot und Community Visual" class="floating-img">
                 </div>
             </div>
         </section>
@@ -138,7 +122,12 @@
                             YouTube-Videos produzierst oder dir eine Community aufbauen willst – the grid. bietet dir
                             die perfekte Bühne. Profitiere von automatischen Live-Benachrichtigungen, VIP-Bereichen für
                             deine treuesten Zuschauer und exklusivem Networking mit anderen Creatorn.</p>
-                        <a href="https://discord.gg/XXs7AgWruv" target="_blank" class="btn btn-primary"
+                        <ul class="creator-checklist">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Du streamst oder produzierst regelmäßig Content (Twitch, YouTube, TikTok).</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Freundlicher, respektvoller Umgang mit der Community.</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> Lust auf gemeinsame Events, Collabs und aktiven Austausch.</li>
+                        </ul>
+                        <a href="https://discord.gg/XXs7AgWruv" target="_blank" rel="noopener noreferrer" class="btn btn-primary"
                             style="margin-top: 1rem;">
                             <i class="fab fa-discord"></i> Ticket auf Discord eröffnen
                         </a>
@@ -162,6 +151,86 @@
                             <h3>Community Events</h3>
                             <p>Exklusive Bereiche, um mit deiner Community zu spielen und eigene Events zu veranstalten.
                             </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partner Showcase Section -->
+        <section id="partners" class="partners-section fade-in-anim" style="animation-delay: 0.4s;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Unsere <span>Partner</span></h2>
+                    <p>Streamer und Creator, die auf Twitch gemeinsam mit uns unterwegs sind.</p>
+                </div>
+                <div class="partner-grid">
+                    <a href="https://www.twitch.tv/i_toxik_i" target="_blank" rel="noopener noreferrer" class="partner-card glassmorphism">
+                        <img src="assets/partners/i_toxik_i.png" alt="i_ToxiK_i Avatar" class="partner-avatar" loading="lazy">
+                        <div class="partner-info">
+                            <h3>i_ToxiK_i</h3>
+                            <p>Twitch · u. a. Warzone, GTA &amp; RV There Yet?</p>
+                        </div>
+                        <i class="fab fa-twitch partner-twitch-icon" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.twitch.tv/livenovos" target="_blank" rel="noopener noreferrer" class="partner-card glassmorphism">
+                        <img src="assets/partners/livenovos.png" alt="liveNOVOS Avatar" class="partner-avatar" loading="lazy">
+                        <div class="partner-info">
+                            <h3>liveNOVOS</h3>
+                            <p>Twitch · u. a. Among Us &amp; Community-Streams</p>
+                        </div>
+                        <i class="fab fa-twitch partner-twitch-icon" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.twitch.tv/jotox" target="_blank" rel="noopener noreferrer" class="partner-card glassmorphism">
+                        <img src="assets/partners/jotox.png" alt="JoToX Avatar" class="partner-avatar" loading="lazy">
+                        <div class="partner-info">
+                            <h3>JoToX</h3>
+                            <p>Twitch · Gaming, DJ &amp; Live-Unterhaltung</p>
+                        </div>
+                        <i class="fab fa-twitch partner-twitch-icon" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.twitch.tv/curlyfritten" target="_blank" rel="noopener noreferrer" class="partner-card glassmorphism">
+                        <img src="assets/partners/curlyfritten.png" alt="curlyfritten Avatar" class="partner-avatar" loading="lazy">
+                        <div class="partner-info">
+                            <h3>curlyfritten</h3>
+                            <p>Twitch · Survival, The Isle &amp; Among Us</p>
+                        </div>
+                        <i class="fab fa-twitch partner-twitch-icon" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.twitch.tv/itsfrosch" target="_blank" rel="noopener noreferrer" class="partner-card glassmorphism">
+                        <img src="assets/partners/itsfrosch.png" alt="itsFrosch Avatar" class="partner-avatar" loading="lazy">
+                        <div class="partner-info">
+                            <h3>itsFrosch</h3>
+                            <p>Twitch · Multi- &amp; Singleplayer-Mix</p>
+                        </div>
+                        <i class="fab fa-twitch partner-twitch-icon" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discord Live-Status (2-Klick-Lösung, DSGVO-konform) -->
+        <section id="discord-status" class="discord-section fade-in-anim" style="animation-delay: 0.45s;">
+            <div class="container">
+                <div class="discord-layout glassmorphism">
+                    <div class="discord-info">
+                        <div class="discord-status-line">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>the grid. Discord-Server · Live-Widget</span>
+                        </div>
+                        <h2>Direkt rein in die <span>Community</span></h2>
+                        <p>Sieh dir an, wer gerade online ist und welche Sprachkanäle offen sind. Das Discord-Widget wird aus Datenschutzgründen erst geladen, wenn du auf den Button klickst.</p>
+                        <a href="https://discord.gg/XXs7AgWruv" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="fab fa-discord"></i> Server beitreten
+                        </a>
+                    </div>
+                    <div class="discord-widget-box" id="discord-widget-box">
+                        <div class="discord-widget-placeholder" id="discord-widget-placeholder">
+                            <i class="fab fa-discord" aria-hidden="true"></i>
+                            <p>Beim Laden des Widgets werden Daten (z. B. deine IP-Adresse) an Discord übertragen.</p>
+                            <button type="button" id="load-discord-widget" class="btn btn-secondary btn-compact">
+                                Discord-Widget laden
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -197,6 +266,143 @@
                 </div>
             </div>
         </section>
+
+        <!-- Events Section -->
+        <section id="events" class="data-section fade-in-anim" style="animation-delay: 0.48s;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Kommende <span>Events</span></h2>
+                    <p>Spieleabende, Talks und Community-Aktionen auf unserem Discord.</p>
+                </div>
+                <div class="board-card" id="events-list"></div>
+            </div>
+        </section>
+
+        <!-- Bot Commands Section -->
+        <section id="bot-commands" class="data-section fade-in-anim" style="animation-delay: 0.5s;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>the grid. <span>Bot</span> Commands</h2>
+                    <p>Ein kurzer Überblick über die wichtigsten Funktionen direkt auf dem Server.</p>
+                </div>
+                <div class="board-card">
+                    <div class="cmd-row cmd-head">
+                        <span>Command</span>
+                        <span>Beschreibung</span>
+                        <span class="cmd-col-example">Beispiel</span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>/rank</code>
+                        <span>Zeigt dein aktuelles Level, deine XP und deinen Platz im Leaderboard.</span>
+                        <code class="cmd-col-example cmd-example">/rank @user</code>
+                    </div>
+                    <div class="cmd-row">
+                        <code>/leaderboard</code>
+                        <span>Öffnet die Top-Rangliste der aktivsten Community-Mitglieder.</span>
+                        <code class="cmd-col-example cmd-example">/leaderboard</code>
+                    </div>
+                    <div class="cmd-row">
+                        <code>/live</code>
+                        <span>Infos zu automatischen Stream-Alerts für Partner &amp; Creator.</span>
+                        <code class="cmd-col-example cmd-example">/live status</code>
+                    </div>
+                    <div class="cmd-row">
+                        <code>/ticket</code>
+                        <span>Eröffnet ein privates Support- oder Partnerschafts-Ticket beim Team.</span>
+                        <code class="cmd-col-example cmd-example">/ticket partner</code>
+                    </div>
+                    <div class="cmd-row">
+                        <code>/play</code>
+                        <span>Spielt Musik oder Lo-Fi im Sprachkanal ab.</span>
+                        <code class="cmd-col-example cmd-example">/play lofi</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section (minimal) -->
+        <section id="team" class="data-section fade-in-anim" style="animation-delay: 0.52s;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Das <span>Team</span></h2>
+                    <p>Ansprechpartner rund um Server, Bot und Creator-Partnerschaften.</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card glassmorphism">
+                        <div class="team-avatar"><i class="fas fa-crown" aria-hidden="true"></i></div>
+                        <div>
+                            <h3>Leitung / Owner</h3>
+                            <p>Ansprechpartner auf Discord (Ticket-System)</p>
+                        </div>
+                    </div>
+                    <div class="team-card glassmorphism">
+                        <div class="team-avatar"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+                        <div>
+                            <h3>Moderation</h3>
+                            <p>Sorgt für eine freundliche &amp; sichere Community</p>
+                        </div>
+                    </div>
+                    <div class="team-card glassmorphism">
+                        <div class="team-avatar"><i class="fas fa-code" aria-hidden="true"></i></div>
+                        <div>
+                            <h3>Tech &amp; Bot</h3>
+                            <p>Entwicklung von Bot, Dashboard &amp; Website</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="blog-section fade-in-anim" style="animation-delay: 0.55s;">
+            <div class="container">
+                <div class="section-title section-title-row">
+                    <div>
+                        <h2>Unser <span>Blog</span></h2>
+                        <p>Neuigkeiten, Updates und Guides direkt aus der Community.</p>
+                    </div>
+                    <a href="blog.html" class="btn btn-secondary btn-compact">
+                        Alle Artikel <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div id="blog-grid" class="blog-grid" data-limit="3"></div>
+                <p id="blog-empty" class="blog-empty glassmorphism" style="display: none;">
+                    Aktuell sind noch keine Blog-Artikel veröffentlicht.
+                </p>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="data-section fade-in-anim" style="animation-delay: 0.58s;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Häufige <span>Fragen</span></h2>
+                    <p>Kurze Antworten auf die wichtigsten Fragen rund um the grid.</p>
+                </div>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Wie werde ich Creator-Partner?</summary>
+                        <p>Tritt unserem Discord bei und eröffne einfach ein Ticket im Support-Bereich. Schreib uns kurz deinen Kanal-Link (Twitch, YouTube oder TikTok) und was du planst.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Ist die Nutzung des Servers und des Bots kostenlos?</summary>
+                        <p>Ja, sowohl der Discord-Server als auch unser eigener Bot und das Dashboard sind für Mitglieder kostenlos nutzbar. Wer uns unterstützen möchte, kann das freiwillig über Ko-fi tun.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Wie funktionieren die automatischen Live-Alerts?</summary>
+                        <p>Sobald du als Creator bei uns eingerichtet bist, postet der Bot automatisch eine Nachricht im entsprechenden Bereich, sobald dein Stream startet.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Wie erreiche ich das Team bei Problemen?</summary>
+                        <p>Am schnellsten über ein Ticket direkt auf unserem Discord-Server. Bitte schreib keine sensiblen Daten in öffentliche Kanäle.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Gibt es einen RSS-Feed für neue Blog-Artikel?</summary>
+                        <p>Ja, unter <a href="feed.xml">thegridcom.org/feed.xml</a> findest du alle veröffentlichten Beiträge – praktisch auch zum automatischen Posten auf Discord.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -204,7 +410,7 @@
         <div class="container footer-container">
             <div class="footer-brand">
                 <a href="#" class="logo">
-                    <img src="assets/TheGridLogo-1000x1000.png" alt="the grid. Logo" class="logo-img">
+                    <img src="assets/TheGridLogo-512.png" alt="the grid. Logo" class="logo-img">
                     the <span>grid.</span>
                 </a>
                 <p>Eine Premium Community für Gamer, Entwickler und Kreative.</p>
@@ -212,26 +418,29 @@
             <div class="footer-links">
                 <h4>Rechtliches</h4>
                 <ul>
-                    <li><a href="https://my.thegridcom.org/impressum" target="_blank">Impressum</a></li>
+                    <li><a href="https://my.thegridcom.org/impressum" target="_blank" rel="noopener noreferrer">Impressum</a></li>
                     <li><a href="https://my.thegridcom.org/datenschutzerklaerung"
-                            target="_blank">Datenschutzerklärung</a></li>
-                    <li><a href="https://my.thegridcom.org/tos" target="_blank">Terms of Service (TOS)</a></li>
+                            target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a></li>
+                    <li><a href="https://my.thegridcom.org/tos" target="_blank" rel="noopener noreferrer">Terms of Service (TOS)</a></li>
                 </ul>
             </div>
             <div class="footer-social">
                 <h4>Folge uns</h4>
                 <div class="social-icons">
-                    <a href="https://join.thegridcom.org" target="_blank" class="social-icon" title="Discord">
+                    <a href="https://discord.gg/thegridcom" target="_blank" rel="noopener noreferrer" class="social-icon" title="Discord">
                         <i class="fab fa-discord"></i>
                     </a>
-                    <a href="https://twitch.tv/thegridcom" target="_blank" class="social-icon" title="Twitch">
+                    <a href="https://twitch.tv/thegridcom" target="_blank" rel="noopener noreferrer" class="social-icon" title="Twitch">
                         <i class="fab fa-twitch"></i>
                     </a>
-                    <a href="https://tiktok.com/@thegridcom" target="_blank" class="social-icon" title="TikTok">
+                    <a href="https://tiktok.com/@thegridcom" target="_blank" rel="noopener noreferrer" class="social-icon" title="TikTok">
                         <i class="fab fa-tiktok"></i>
                     </a>
-                    <a href="https://ko-fi.com/thegridcom" target="_blank" class="social-icon" title="Ko-fi Support">
+                    <a href="https://ko-fi.com/thegridcom" target="_blank" rel="noopener noreferrer" class="social-icon" title="Ko-fi Support">
                         <i class="fas fa-mug-hot"></i>
+                    </a>
+                    <a href="feed.xml" class="social-icon" title="Blog RSS-Feed" aria-label="Blog RSS-Feed">
+                        <i class="fas fa-rss"></i>
                     </a>
                 </div>
             </div>
@@ -241,40 +450,14 @@
         </div>
     </footer>
 
+    <!-- Data & Blog Scripts -->
+    <script src="data/events.js"></script>
+    <script src="blog/posts.js"></script>
+    <script src="blog/blog.js"></script>
+
     <!-- Scripts -->
     <script>
-        // Cookie Banner Logic
         document.addEventListener('DOMContentLoaded', () => {
-            const cookieBanner = document.getElementById('cookie-banner');
-            const acceptBtn = document.getElementById('accept-cookies');
-            const declineBtn = document.getElementById('decline-cookies');
-
-            // Check if cookie is already accepted
-            if (!localStorage.getItem('cookiesAccepted')) {
-                cookieBanner.style.display = 'flex';
-                // Trigger animation after slight delay
-                setTimeout(() => {
-                    cookieBanner.classList.add('show');
-                }, 100);
-            }
-
-            const hideBanner = () => {
-                cookieBanner.classList.remove('show');
-                setTimeout(() => {
-                    cookieBanner.style.display = 'none';
-                }, 300); // Wait for transition
-            };
-
-            acceptBtn.addEventListener('click', () => {
-                localStorage.setItem('cookiesAccepted', 'true');
-                hideBanner();
-            });
-
-            declineBtn.addEventListener('click', () => {
-                localStorage.setItem('cookiesAccepted', 'false');
-                hideBanner();
-            });
-
             // Intersection Observer for scroll animations
             const observerOptions = {
                 threshold: 0.1,
@@ -314,6 +497,66 @@
                     mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
                 });
             });
+
+            // Events-Liste rendern
+            const eventsList = document.getElementById('events-list');
+            if (eventsList && Array.isArray(window.GRID_EVENTS)) {
+                eventsList.innerHTML = '';
+                if (window.GRID_EVENTS.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.className = 'event-row';
+                    empty.textContent = 'Aktuell sind keine Events geplant.';
+                    eventsList.appendChild(empty);
+                } else {
+                    window.GRID_EVENTS.forEach((ev) => {
+                        const row = document.createElement('div');
+                        row.className = 'event-row';
+
+                        const dateCol = document.createElement('span');
+                        dateCol.className = 'event-date';
+                        dateCol.textContent = [ev.date, ev.time].filter(Boolean).join(' · ');
+
+                        const infoCol = document.createElement('div');
+                        infoCol.className = 'event-info';
+                        const titleEl = document.createElement('strong');
+                        titleEl.textContent = ev.title || 'Event';
+                        const gameEl = document.createElement('span');
+                        gameEl.textContent = ev.game || '';
+                        infoCol.appendChild(titleEl);
+                        if (ev.game) infoCol.appendChild(gameEl);
+
+                        const action = document.createElement('a');
+                        action.href = ev.url || 'https://discord.gg/XXs7AgWruv';
+                        action.target = '_blank';
+                        action.rel = 'noopener noreferrer';
+                        action.className = 'btn btn-secondary btn-compact';
+                        action.textContent = 'Discord';
+
+                        row.appendChild(dateCol);
+                        row.appendChild(infoCol);
+                        row.appendChild(action);
+                        eventsList.appendChild(row);
+                    });
+                }
+            }
+
+            // 2-Klick Discord-Widget (DSGVO-konform)
+            const loadWidgetBtn = document.getElementById('load-discord-widget');
+            const widgetBox = document.getElementById('discord-widget-box');
+            if (loadWidgetBtn && widgetBox) {
+                loadWidgetBtn.addEventListener('click', () => {
+                    const iframe = document.createElement('iframe');
+                    iframe.src = 'https://discord.com/widget?id=1294669609349283925&theme=dark';
+                    iframe.width = '350';
+                    iframe.height = '400';
+                    iframe.setAttribute('allowtransparency', 'true');
+                    iframe.setAttribute('frameborder', '0');
+                    iframe.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts');
+                    iframe.title = 'the grid. Discord Server Widget';
+                    widgetBox.innerHTML = '';
+                    widgetBox.appendChild(iframe);
+                });
+            }
         });
     </script>
 </body>
